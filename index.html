@@ -38,6 +38,19 @@ header.nav{position:sticky;top:12px;z-index:20;margin-top:12px}
 .links a{text-decoration:none}
 .links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--glass-line);background:var(--glass);color:var(--text);cursor:pointer;font-family:inherit;transition:transform .2s}
+.btn{position:relative;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px}
+.spark{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;z-index:60}
+.chip{cursor:pointer;user-select:none;transition:background .25s,border-color .25s}
+.chip.lit{background:linear-gradient(120deg,var(--pink),var(--blue));border-color:transparent}
+.stat{cursor:pointer}
+.tool{cursor:pointer}
+.tool h3::after{content:'+';float:right;color:var(--mint);font-size:22px;line-height:1;transition:transform .3s}
+.tool.open h3::after{transform:rotate(45deg)}
+.tool .more{height:0;opacity:0;overflow:hidden;font-size:13.5px;color:var(--mint)}
+.theme{position:fixed;right:16px;bottom:16px;z-index:30;display:none;padding:9px 16px}
+.theme .sw{width:14px;height:14px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--blue),var(--mint))}
 .btn.primary{background:linear-gradient(120deg,var(--pink),var(--blue));border-color:transparent;color:#fff}
 
 /* hero */
@@ -98,9 +111,11 @@ section{padding:56px 0}
 .cap .idx{font-size:12px;letter-spacing:.16em;color:var(--mint)}
 .cap h3{font-family:var(--display);font-size:24px;margin:4px 0 2px}
 .cap p{color:var(--muted);font-size:14px;margin-bottom:14px}
-.dots{position:absolute;right:max(16px,calc((100vw - 1160px)/2));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
-.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}
-.dots i.on{background:var(--mint);transform:scale(1.6);box-shadow:0 0 14px var(--mint)}
+.dots{pointer-events:auto;position:absolute;right:max(16px,calc((100vw - 1160px)/2));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.dots button{width:18px;height:18px;border:0;padding:0;background:none;position:relative;cursor:pointer}
+.dots button::before{content:'';position:absolute;inset:5px;border-radius:50%;background:rgba(255,255,255,.35);transition:all .3s}
+.dots button:hover::before{background:#fff}
+.dots button.on::before{background:var(--mint);transform:scale(1.7);box-shadow:0 0 14px var(--mint)}
 
 dialog{border:0;background:transparent;color:inherit;width:min(1100px,100% - 24px);padding:0;margin:auto;max-height:100vh}
 dialog::backdrop{background:rgba(4,4,10,.85);backdrop-filter:blur(8px)}
@@ -149,6 +164,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
   .card,.card:nth-child(n){grid-column:auto}
   .role{grid-template-columns:1fr;gap:6px}
   .float{display:inline-flex}
+  .theme{right:auto;left:16px}
 }
 </style>
 </head>
@@ -181,7 +197,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
         <a class="btn primary" href="#contact" data-magnet>Hire me for a project</a>
         <a class="btn" href="#work" data-magnet>Watch the work</a>
       </div>
-      <div class="scrollcue"><i></i>Scroll to enter</div>
+      <div class="scrollcue"><i></i>Scroll to enter · tap the shape</div>
     </div>
     <div class="reel glass">
       <video src="media/ad4.mp4" poster="media/ad4.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel clip: chocolate and water splash commercial"></video>
@@ -205,7 +221,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
   <div class="work3d" id="work3d">
     <div class="pin">
       <div class="top"><h2 id="work-h3d">Selected work</h2><p>Scroll to fly through the films</p></div>
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dots" role="group" aria-label="Jump to film"><button type="button" aria-label="Film 1"></button><button type="button" aria-label="Film 2"></button><button type="button" aria-label="Film 3"></button><button type="button" aria-label="Film 4"></button><button type="button" aria-label="Film 5"></button></div>
       <div class="cap glass">
         <div class="idx" id="capIdx">01 / 05</div>
         <h3 id="capTitle">Milkshake Commercial</h3>
@@ -245,10 +261,10 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
   <section id="tools" aria-labelledby="tools-h">
     <div class="head"><h2 id="tools-h">The toolkit</h2><p>I choose the right model for each shot, then keep the look consistent across the whole film.</p></div>
     <div class="tools">
-      <div class="tool glass"><h3>Image</h3><p>Midjourney, Nano Banana, OpenArt. Photoreal product shots, style exploration and consistent characters.</p></div>
-      <div class="tool glass"><h3>Video</h3><p>Kling, Higgsfield, Veo, Runway. Camera moves, image-to-video, inpainting and background removal.</p></div>
-      <div class="tool glass"><h3>Workflow</h3><p>Flow, Weavy, Flora. Multi-shot storytelling, scene consistency and prompt-based pipelines.</p></div>
-      <div class="tool glass"><h3>Finish</h3><p>Adobe Photoshop and InVideo. Editing, motion graphics and social-ready cuts.</p></div>
+      <div class="tool glass" tabindex="0" role="button" aria-expanded="false"><h3>Image</h3><p>Midjourney, Nano Banana, OpenArt. Photoreal product shots, style exploration and consistent characters.</p><p class="more">Used for hero product frames, character sheets and look boards.</p></div>
+      <div class="tool glass" tabindex="0" role="button" aria-expanded="false"><h3>Video</h3><p>Kling, Higgsfield, Veo, Runway. Camera moves, image-to-video, inpainting and background removal.</p><p class="more">Used for slow-motion macro shots, camera moves and image-to-video scenes.</p></div>
+      <div class="tool glass" tabindex="0" role="button" aria-expanded="false"><h3>Workflow</h3><p>Flow, Weavy, Flora. Multi-shot storytelling, scene consistency and prompt-based pipelines.</p><p class="more">Used for keeping one look across a whole ad and for multi-shot sequences.</p></div>
+      <div class="tool glass" tabindex="0" role="button" aria-expanded="false"><h3>Finish</h3><p>Adobe Photoshop and InVideo. Editing, motion graphics and social-ready cuts.</p><p class="more">Used for the final edit, motion graphics and vertical social cuts.</p></div>
     </div>
     <div class="skills" aria-label="Core skills">
       <span class="chip">Prompt engineering</span><span class="chip">Cinematic storytelling</span><span class="chip">Character consistency</span><span class="chip">Camera composition</span><span class="chip">Creative direction</span><span class="chip">Product visualization</span><span class="chip">Workflow design</span>
@@ -298,6 +314,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
 
 <footer class="wrap">© 2026 Satyam Behera. All AI commercial work shown is for portfolio purposes.</footer>
 <a class="btn primary float" href="#contact">Work with me</a>
+<button class="btn theme" id="theme" type="button" aria-label="Change colour theme"><i class="sw"></i><span>Colours</span></button>
 
 <dialog id="player" aria-label="Video player">
   <div class="box glass">
@@ -364,9 +381,9 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
   var camera=new THREE.PerspectiveCamera(45,1,0.1,260);
 
   var knotMat=new THREE.ShaderMaterial({
-    uniforms:{uTime:{value:0}},
-    vertexShader:'uniform float uTime;varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){vec3 p=position;float d=sin(p.x*2.2+uTime*1.1)*sin(p.y*2.0+uTime*.9)*sin(p.z*2.4+uTime)*0.07;p+=normal*d;vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vP=p;gl_Position=projectionMatrix*mv;}',
-    fragmentShader:'uniform float uTime;varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){float f=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.2);vec3 pink=vec3(1.,.37,.78);vec3 blue=vec3(.36,.48,1.);vec3 mint=vec3(.3,1.,.82);float t=.5+.5*sin(vP.x*1.5+vP.y*1.2+uTime*.5);vec3 base=mix(pink,blue,t);vec3 irid=.5+.5*cos(6.2831*(f*1.3+vec3(0.,.33,.67))+uTime*.4);vec3 col=mix(base*.35,irid,f*.9)+mint*f*.5+base*.15;float s=smoothstep(.55,.6,.5+.5*sin(vP.y*9.+uTime));col+=s*.08;gl_FragColor=vec4(col,1.);}'
+    uniforms:{uTime:{value:0},uPulse:{value:0},uA:{value:new THREE.Color('#ff5fc8')},uB:{value:new THREE.Color('#5b7bff')},uC:{value:new THREE.Color('#4dffd0')}},
+    vertexShader:'uniform float uTime;uniform float uPulse;varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){vec3 p=position;float d=sin(p.x*2.2+uTime*1.1)*sin(p.y*2.0+uTime*.9)*sin(p.z*2.4+uTime)*(0.07+uPulse*0.3);p+=normal*d;vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vP=p;gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'uniform float uTime;uniform float uPulse;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){float f=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.2);vec3 pink=uA;vec3 blue=uB;vec3 mint=uC;float t=.5+.5*sin(vP.x*1.5+vP.y*1.2+uTime*.5);vec3 base=mix(pink,blue,t);vec3 irid=.5+.5*cos(6.2831*(f*1.3+vec3(0.,.33,.67))+uTime*.4);vec3 col=mix(base*.35,irid,f*.9)+mint*f*.5+base*.15;float s=smoothstep(.55,.6,.5+.5*sin(vP.y*9.+uTime));col+=s*.08+uPulse*.35;gl_FragColor=vec4(col,1.);}'
   });
   var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.1,0.36,240,36,2,3),knotMat);
   scene.add(knot);
@@ -454,7 +471,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
   gsap.to(S,{knot:.001,camZ:5.5,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:.6}});
 
   var activeIdx=-1;
-  var capIdx=document.getElementById('capIdx'),capTitle=document.getElementById('capTitle'),capSub=document.getElementById('capSub'),dots=document.querySelectorAll('.dots i');
+  var capIdx=document.getElementById('capIdx'),capTitle=document.getElementById('capTitle'),capSub=document.getElementById('capSub'),dots=document.querySelectorAll('.dots button');
   function setActive(i){
     if(i===activeIdx){return;}
     activeIdx=i;
@@ -466,11 +483,13 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
     });
   };
 
+  var tl=null;
   if(desktop){
-    var tl=gsap.timeline({scrollTrigger:{trigger:'#work3d',start:'top top',end:'bottom bottom',scrub:1.3}});
+    tl=gsap.timeline({scrollTrigger:{trigger:'#work3d',start:'top top',end:'bottom bottom',scrub:1.3}});
     var prevZ=5.5,prevX=0;
     PZ.forEach(function(z,i){
       tl.fromTo(S,{camZ:prevZ,camX:prevX},{camZ:z,camX:PX[i]*.8,duration:1,ease:'power2.inOut',immediateRender:false});
+      tl.addLabel('s'+i);
       tl.fromTo(S,{camZ:z,camX:PX[i]*.8},{camZ:z-.6,camX:PX[i]*.8,duration:.4,ease:'none',immediateRender:false});
       prevZ=z-.6;prevX=PX[i]*.8;
     });
@@ -487,6 +506,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
   gsap.fromTo(S,{fin:0},{fin:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top bottom',end:'bottom bottom',scrub:true}});
 
   /* ---------- render loop ---------- */
+  var punch={v:0},spin={v:0};
   var mouse={x:0,y:0},sm={x:0,y:0},D={z:S.camZ,x:S.camX},last=0;
   window.addEventListener('pointermove',function(e){mouse.x=e.clientX/window.innerWidth-.5;mouse.y=e.clientY/window.innerHeight-.5;});
   function sstep(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
@@ -500,8 +520,8 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
     camera.position.set(D.x+sm.x*.9,S.camY-sm.y*.6,D.z);
     camera.rotation.set(-sm.y*.05,-sm.x*.07,0);
     knot.position.set(knotX+sm.x*.4,knotY+Math.sin(t*.8)*.12-sm.y*.3,0);
-    knot.scale.setScalar(S.knot*knotBase);
-    knot.rotation.set(t*.22+S.camZ*.05,t*.3,0);
+    knot.scale.setScalar(S.knot*knotBase*(1+punch.v));
+    knot.rotation.set(t*.22+S.camZ*.05,t*.3+spin.v,0);
     finale.visible=S.camZ<-38;
     finale.rotation.set(t*.1+S.fin*2,t*.14+S.fin*3,0);
     points.rotation.z=t*.01;
@@ -547,6 +567,111 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:13px}
       c.addEventListener('pointerleave',function(){gsap.to(c,{rotationX:0,rotationY:0,duration:.6});});
     });
   }
+
+  /* ---------- tap and click effects ---------- */
+  var PALS=[{a:'#ff5fc8',b:'#5b7bff',c:'#4dffd0'},{a:'#ff3d81',b:'#ff9a3c',c:'#ffe066'},{a:'#22d3ee',b:'#6366f1',c:'#a78bfa'}];
+  var palIdx=0, root=document.documentElement;
+  function burst(x,y,n,pal){
+    pal=pal||PALS[palIdx]; var cols=[pal.a,pal.b,pal.c,'#ffffff'];
+    for(var q=0;q<n;q++){
+      var sp=document.createElement('i');sp.className='spark';sp.style.background=cols[q%4];
+      document.body.appendChild(sp);
+      var ang=Math.random()*Math.PI*2,dist=40+Math.random()*70;
+      gsap.fromTo(sp,{x:x,y:y,scale:1,opacity:1},{x:x+Math.cos(ang)*dist,y:y+Math.sin(ang)*dist,scale:0,opacity:0,duration:.6+Math.random()*.4,ease:'power2.out',onComplete:function(){this.targets()[0].remove();}});
+    }
+  }
+  function pulseKnot(){
+    gsap.fromTo(knotMat.uniforms.uPulse,{value:1},{value:0,duration:1.4,ease:'power3.out'});
+    gsap.fromTo(punch,{v:.4},{v:0,duration:1.2,ease:'elastic.out(1,.35)'});
+    gsap.to(spin,{v:'+='+(Math.PI*2),duration:1.5,ease:'power3.out'});
+  }
+  var ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+  window.addEventListener('click',function(e){
+    burst(e.clientX,e.clientY,9);
+    if(S.knot>.25){
+      ndc.set(e.clientX/window.innerWidth*2-1,-(e.clientY/window.innerHeight)*2+1);
+      ray.setFromCamera(ndc,camera);
+      if(ray.intersectObject(knot).length){pulseKnot();burst(e.clientX,e.clientY,22);}
+    }
+  });
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('.btn');
+    if(!b){return;}
+    var r=b.getBoundingClientRect(),rp=document.createElement('span');rp.className='ripple';
+    rp.style.left=(e.clientX-r.left)+'px';rp.style.top=(e.clientY-r.top)+'px';b.appendChild(rp);
+    gsap.fromTo(rp,{scale:0,opacity:1},{scale:Math.max(r.width,r.height)/6,opacity:0,duration:.7,ease:'power2.out',onComplete:function(){rp.remove();}});
+  });
+
+  /* tool cards expand */
+  document.querySelectorAll('.tool').forEach(function(card){
+    var more=card.querySelector('.more');
+    function toggle(){
+      var open=card.classList.toggle('open');card.setAttribute('aria-expanded',open);
+      gsap.to(more,{height:open?'auto':0,opacity:open?1:0,marginTop:open?10:0,duration:.45,ease:'power3.out'});
+    }
+    card.addEventListener('click',toggle);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  });
+
+  /* chips pop and light up */
+  document.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click',function(e){
+      ch.classList.toggle('lit');
+      gsap.fromTo(ch,{scale:1},{scale:1.3,duration:.14,yoyo:true,repeat:1,ease:'power2.out'});
+      var r=ch.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,12);
+    });
+  });
+
+  /* stat tiles recount */
+  document.querySelectorAll('.stat').forEach(function(st){
+    st.addEventListener('click',function(){
+      gsap.fromTo(st,{scale:1},{scale:1.06,duration:.15,yoyo:true,repeat:1});
+      var n=st.querySelector('[data-count]');
+      if(n){var o={v:0},end=+n.dataset.count;gsap.to(o,{v:end,duration:1.1,ease:'power2.out',onUpdate:function(){n.textContent=Math.round(o.v);}});}
+    });
+  });
+
+  /* logo flip */
+  var logo=document.querySelector('.logo');
+  logo.addEventListener('click',function(){gsap.fromTo(logo,{rotationX:0},{rotationX:360,transformPerspective:500,duration:.9,ease:'power3.inOut'});});
+
+  /* colour themes */
+  var themeBtn=document.getElementById('theme');
+  themeBtn.style.display='inline-flex';
+  function toColor(h){return new THREE.Color(h);}
+  function applyPalette(i,animate){
+    var P=PALS[i],u=knotMat.uniforms;
+    [['uA',P.a],['uB',P.b],['uC',P.c]].forEach(function(pair){
+      var c=toColor(pair[1]);
+      gsap.to(u[pair[0]].value,{r:c.r,g:c.g,b:c.b,duration:animate?.9:0});
+    });
+    root.style.setProperty('--pink',P.a);root.style.setProperty('--blue',P.b);root.style.setProperty('--mint',P.c);
+    var pc=[toColor(P.a),toColor(P.b),toColor(P.c),new THREE.Color(1,1,1)],ca=pg.attributes.color.array;
+    for(var k=0;k<N;k++){var c=pc[(Math.random()*4)|0];ca[k*3]=c.r;ca[k*3+1]=c.g;ca[k*3+2]=c.b;}
+    pg.attributes.color.needsUpdate=true;
+    wireMat.color.set(P.b);
+    panels.forEach(function(p,k){p.edgeMat.color.set(k%2?P.c:P.a);});
+  }
+  themeBtn.addEventListener('click',function(e){
+    palIdx=(palIdx+1)%PALS.length;applyPalette(palIdx,true);pulseKnot();
+    var r=themeBtn.getBoundingClientRect();burst(r.left+r.width/2,r.top,20,PALS[palIdx]);
+  });
+
+  /* work: clickable dots and arrow keys */
+  function goFilm(i){
+    if(!desktop||!tl){return;}
+    i=Math.max(0,Math.min(PZ.length-1,i));
+    var st=tl.scrollTrigger,prog=(tl.labels['s'+i]+.2)/tl.duration();
+    window.scrollTo({top:st.start+(st.end-st.start)*prog,behavior:'smooth'});
+  }
+  dots.forEach(function(d,i){d.addEventListener('click',function(e){e.stopPropagation();burst(e.clientX,e.clientY,10);goFilm(i);});});
+  window.addEventListener('keydown',function(e){
+    if(!desktop||!tl||dlg.open){return;}
+    var st=tl.scrollTrigger,y=window.scrollY;
+    if(y<st.start-200||y>st.end+200){return;}
+    if(e.key==='ArrowRight'){e.preventDefault();goFilm(activeIdx+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();goFilm(activeIdx-1);}
+  });
   window.addEventListener('load',function(){ScrollTrigger.refresh();});
 })();
 </script>
